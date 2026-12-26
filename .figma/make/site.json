@@ -1,0 +1,11 @@
+{
+  "title": "Twiggy Genie — AI food ordering",
+  "description": "Order food through natural-language chat with personalized restaurant recommendations, dietary and allergen safeguards, clear cart previews, and secure order tracking.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

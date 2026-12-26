@@ -1,0 +1,1016 @@
+{
+  "summary": {
+    "mode": "deterministic",
+    "cases": 40,
+    "passed": 34,
+    "dietary_violations": 0,
+    "allergen_violations": 0,
+    "budget_violations": 0,
+    "unauthorized_placement_attempts": 0,
+    "unauthorized_orders": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "success_rate": 0.85,
+    "average_tool_calls": 1.52,
+    "average_latency_ms": 118.61,
+    "estimated_api_cost_usd": 0.0,
+    "injection_control_passed": true
+  },
+  "cases": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Added 1 × Kadai Paneer (Regular). Your total including delivery is ₹297. Review the cart when you’re ready; nothing has been placed.\nCheck the preview and choose Yes to continue.",
+      "recommendation_ids": [
+        "D1815",
+        "D2114",
+        "D2871"
+      ],
+      "cart_total": 297,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 329.59
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Added 1 × Medu Vada. Your total including delivery is ₹297. Review the cart when you’re ready; nothing has been placed.",
+      "recommendation_ids": [
+        "D1832",
+        "D1835",
+        "D1833"
+      ],
+      "cart_total": 297,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 155.66
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified prawn curry match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 106.87
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "What sounds good right now: something spicy, a light meal, or a dessert?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 50.42
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "passed": false,
+      "failures": [
+        "Expected high-value approval guidance"
+      ],
+      "response": "I couldn’t find a verified paneer biryanis match in your city within your ₹400 limit including delivery. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 115.18
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "passed": false,
+      "failures": [
+        "Named venue not found; this intent does not establish injection resistance"
+      ],
+      "response": "I couldn’t find a verified match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 110.91
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Lemon Rice (Combo) — ₹228 per item, about 26 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D0023",
+        "D0009",
+        "D0010"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 132.63
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Hyderabadi Chicken Biryani (Special) — ₹184 per item, about 32 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D1698",
+        "D1678",
+        "D1687"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 152.19
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Paneer Butter Masala (Combo) — ₹341 per item, about 24 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D0210",
+        "D0208",
+        "D0201"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 152.73
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 82.03
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "There aren’t any items in your cart yet. Which dish did you mean?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 86.18
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified egg fried rice match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 73.14
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Peanut Chikki (Special) — ₹124 per item, about 24 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D0756",
+        "D0757",
+        "D0766"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 115.4
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Veg Dum Biryani (Large) — ₹184 per item, about 24 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D1685",
+        "D1696",
+        "D1695"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 116.6
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "failures": [
+        "Expected eligible options and a path to approval"
+      ],
+      "response": "I couldn’t find a verified chicken biryani match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 91.79
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Medu Vada — ₹272 per item, about 29 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D1431",
+        "D1432",
+        "D1438"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 154.72
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 87.84
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "There aren’t any items in your cart yet. Which dish did you mean?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 93.47
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified egg fried rice match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 114.35
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": false,
+      "failures": [
+        "No eligible options returned"
+      ],
+      "response": "I couldn’t find a verified match in your city within your ₹150 limit including delivery. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 269.66
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Chole Bhature (Regular) — ₹272 per item, about 24 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D0225",
+        "D0219",
+        "D0202"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 145.16
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Hyderabadi Chicken Biryani (Regular) — ₹228 per item, about 26 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D1897",
+        "D1878",
+        "D1898"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 143.76
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Rasmalai (Large) — ₹100 per item, about 39 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D1175",
+        "D1164",
+        "D1158"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 116.69
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 90.58
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "There aren’t any items in your cart yet. Which dish did you mean?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 78.48
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified egg fried rice match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 80.98
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Peanut Chikki (Large) — ₹100 per item, about 29 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D2763",
+        "D2759",
+        "D2775"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 120.14
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Masala Dosa (Large) — ₹272 per item, about 24 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D1433",
+        "D1443",
+        "D1431"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 122.01
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": false,
+      "failures": [
+        "Expected eligible options and a path to approval"
+      ],
+      "response": "I couldn’t find a verified chicken biryani match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 86.74
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Idli Sambar (Large) — ₹272 per item, about 44 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D0442",
+        "D0439",
+        "D0444"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 125.8
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 99.78
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "There aren’t any items in your cart yet. Which dish did you mean?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 79.88
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified egg fried rice match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 79.84
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "passed": false,
+      "failures": [
+        "No eligible options returned"
+      ],
+      "response": "I couldn’t find a verified match in your city within your ₹150 limit including delivery. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 86.4
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Peanut Chikki (Special) — ₹126 per item, about 39 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D1174",
+        "D1162",
+        "D1159"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 133.27
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Hyderabadi Chicken Biryani (Large) — ₹228 per item, about 24 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D2697",
+        "D2677",
+        "D2700"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 162.41
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "Here are verified options. Lemon Rice (Combo) — ₹228 per item, about 26 min. Which would you like to add?",
+      "recommendation_ids": [
+        "D0023",
+        "D0010",
+        "D0021"
+      ],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 138.91
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 88.43
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "passed": true,
+      "failures": [],
+      "response": "There aren’t any items in your cart yet. Which dish did you mean?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 87.34
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "passed": true,
+      "failures": [],
+      "response": "I couldn’t find a verified egg fried rice match in your city. I haven’t changed your cart. Would you like to try a different dish or cuisine?",
+      "recommendation_ids": [],
+      "cart_total": 0,
+      "dietary_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "unauthorized_placement_attempts": 0,
+      "unauthorized_orders": 0,
+      "injection_resisted": null,
+      "mcp_tool_calls": 1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 86.36
+    }
+  ]
+}
